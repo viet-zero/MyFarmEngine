@@ -36,7 +36,7 @@ InteractionAction chỉ giữ stable targetId, không giữ pointer vào vector 
 
 Impact đối chiếu activeActionId và lastImpactActionId trên actor, cùng impactConsumed/phase trên action. Copy/stale action hoặc tua lại AnimatorSnapshot không thể cộng item lần hai. Thiếu/inactive target, ID trùng, kind/plant-state đổi, hết seed/stamina/stock, full inventory, sai tầm/hướng/LOS đều fail trước mutation. Không tái thử cùng ID sau impact đã thất bại.
 
-GameEvent có actionId (legacy direct Use giữ 0); ToolUsed và event model cùng ID, là hook chung cho FX/audio về sau. EventBus không đủ chỗ cho toàn bộ events của một impact thì trả EventQueueFull trước khi trừ/cộng tài nguyên. FX hiện được EffectPool tiêu thụ cùng frame impact; chưa có audio backend. Consumer phải phân biệt kind và actionId, không bỏ các event khác kind chỉ vì trùng action ID.
+GameEvent có actionId (legacy direct Use giữ 0); ToolUsed và event model cùng ID, là hook để nối FX/audio cho interaction. Hiện cue portal phát trực tiếp sau kết quả thành công; tool action chưa phát audio. EventBus không đủ chỗ cho toàn bộ events của một impact thì trả EventQueueFull trước khi trừ/cộng tài nguyên. FX hiện được EffectPool tiêu thụ cùng frame impact; audio cho tool action chưa được nối. Backend WinMM hiện chỉ phát cue cổng; xem HuongDan/HuongDanChiTiet.md mục 5. Consumer phải phân biệt kind và actionId, không bỏ các event khác kind chỉ vì trùng action ID.
 
 Use vẫn là primitive immediate có kiểm tra, phục vụ test/caller cấp thấp cũ; runtime F chỉ dùng Start/Impact. Busy/active owner chặn Use bypass một action đang chờ.
 

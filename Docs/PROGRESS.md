@@ -1,5 +1,11 @@
 # MyFarmEngine — Audit có kiểm chứng
 
+## Cue âm thanh cổng — 2026-11-20
+
+Đã thêm `Engine/Audio/AudioFeedback.h/.cpp`: `MyEngine::PlayPortalSound(bool opening)` chọn WAV theo trạng thái, dùng `AssetRoot()` và Windows `PlaySoundW` với `SND_ASYNC | SND_NODEFAULT`; nền tảng khác no-op. `DemoScene2D::HandlePortal` chỉ gọi sau khi `WorldMap::SetPortalOpen` thành công, do đó nhánh từ chối/quyền/LOS/vật chắn không phát tiếng thành công giả. Đã thêm 2 WAV placeholder mono PCM 16-bit/22.05 kHz trong `Assets/Audio`, copy cạnh executable trong `MyFarmRuntimeAssets`, và link `winmm` có điều kiện trên Windows.
+
+Đây mới là hai one-shot cue: chưa có volume/mute, voice handle/mixer, nhạc, ambience, spatial audio hoặc hỗ trợ backend đa nền tảng; cue thiếu file sẽ im lặng. Hướng dẫn file/hàm/luồng gọi/thay asset/mở rộng nằm ở `HuongDan/HuongDanChiTiet.md` mục 5. Chưa build/chạy kiểm tra trong lượt này.
+
 ## Cổng/cửa, CozyV2 và phân bố có quy luật — 2026-11-10
 
 Đã tiếp tục từ 66c046b sau khởi động lại, giữ Original. Tích hợp 3 PNG đã tạo trước khi dừng vào Workspace/CozyV2: vật liệu đường đất, panel rào oak, nhà có cửa mở. asset_roles.json nối logical id/role/effect và region UV fence_post/fence_rail; StageCozy kiểm path/ID/rect/canvas, giữ nguồn nguyên hash.
@@ -12,7 +18,7 @@ WorldPortals.cpp + Portals.csv dùng chung cho F/chuột: gate.town.01 và door.
 
 Debug source cuối 27/27 PASS (37.92s), Release 27/27 PASS (15.33s). CheckAssets 204 Original, 189 imported và 18 artwork cũ nguyên hash; CozyV1 5 PNG/CozyV2 3 PNG giữ source hash. Không benchmark FPS mới. Native review không thay acceptance toàn bộ artwork.
 
-Hướng dẫn thuật toán, nguồn tham khảo, tên ảnh và nơi chỉnh: WORLD_VISUAL_ALGORITHMS.md. Còn PARTIAL: đường/rào ở mọi zoom/mùa, alpha/fringe art, gesture nhân vật/âm thanh khi mở, và interior; chưa chuyển scene vào nhà. Tiếp theo ưu tiên gesture/audio cues → interior transition/save → art/biome mùa.
+Hướng dẫn thuật toán, nguồn tham khảo, tên ảnh và nơi chỉnh: WORLD_VISUAL_ALGORITHMS.md. Còn PARTIAL: đường/rào ở mọi zoom/mùa, alpha/fringe art, gesture/footstep/action audio của nhân vật, và interior; chưa chuyển scene vào nhà. Tiếp theo ưu tiên gesture và audio cho nhân vật/công cụ → interior transition/save → art/biome mùa.
 
 ## Đường/rào và va chạm khớp footprint — 2026-11-08
 

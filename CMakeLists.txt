@@ -66,6 +66,7 @@ target_link_libraries(MyFarmEngineCore PUBLIC glfw glad)
 add_executable(MyFarmEngine
     Game/main.cpp
     Game/RuntimeLog.cpp
+    Engine/Audio/AudioFeedback.cpp
     Game/GameApp/Game.cpp
     Gameplay/States/GameplayState.cpp
     Gameplay/World/DemoScene2D.cpp
@@ -79,11 +80,15 @@ endif()
 target_include_directories(MyFarmEngine PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
     ThirdParty/glm ThirdParty/stb)
 target_link_libraries(MyFarmEngine PRIVATE MyFarmVisualAssets MyFarmWorld MyFarmGameplayLogic MyFarmRenderOrder)
+if(WIN32)
+    target_link_libraries(MyFarmEngine PRIVATE winmm)
+endif()
 
 # Runtime content travels beside the EXE. No source archive or old code is deployed.
 add_custom_target(MyFarmRuntimeAssets ALL
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Export" "$<TARGET_FILE_DIR:MyFarmEngine>/Assets/Export"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Shaders" "$<TARGET_FILE_DIR:MyFarmEngine>/Assets/Shaders"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Audio" "$<TARGET_FILE_DIR:MyFarmEngine>/Assets/Audio"
     COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:MyFarmEngine>/Assets/Data"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/Gameplay/Data/Assets.csv" "$<TARGET_FILE_DIR:MyFarmEngine>/Assets/Data/Assets.csv"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/Gameplay/Data/VisualClips.csv" "$<TARGET_FILE_DIR:MyFarmEngine>/Assets/Data/VisualClips.csv"

@@ -1,5 +1,7 @@
 # MyFarmEngine — Kiến trúc thực tế
 
+Cập nhật 2026-11-20: đã có cue WAV mở/đóng cổng qua WinMM async; chưa có interior, audio mixer hoặc art acceptance toàn game.
+
 Cập nhật 2026-11-10: cổng/cửa dùng WorldPortal chung cho F/chuột, save v2 đọc v1; CozyV2 có manifest role/region, Poisson sampling + keepout + density field cache theo chunk và gió giữ anchor. Đã native review F mở, chuột đóng cả cổng/cửa. Xem [WORLD_VISUAL_ALGORITHMS.md](WORLD_VISUAL_ALGORITHMS.md) và PROGRESS. Chưa có nội thất hay art acceptance toàn game.
 
 Cập nhật 2026-11-08: đường/rào và collider chân nhà/thân cây đã chỉnh trong cảnh Cozy; Debug/Release 27/27. Xem [COLLISION_VISUAL_ALIGNMENT.md](COLLISION_VISUAL_ALIGNMENT.md). Art đường/rào vẫn prototype; tiếp theo polish artwork, cổng/cửa nhà và animation.
@@ -52,7 +54,7 @@ Time dùng deltaTime biến thiên có clamp, chưa fixed-step/interpolation. Kh
 
 ## CMake và render
 
-C++20, extensions OFF, warnings-as-errors ON. CMakeLists yêu cầu 3.20; preset v3 yêu cầu 3.21. Ninja/MSVC được nạp qua Scripts/Build.ps1. Targets: MyFarmAssetData, MyFarmEngineCore, MyFarmGameplayAnimation, MyFarmRenderOrder, MyFarmWorld, MyFarmGameplayLogic, MyFarmVisualAssets; executables MyFarmEngine, AssetAudit và test targets. MyFarmRuntimeAssets copy Export/Shaders/CSV cạnh EXE. Không có SQLite hoặc audio dependency hiện tại.
+C++20, extensions OFF, warnings-as-errors ON. CMakeLists yêu cầu 3.20; preset v3 yêu cầu 3.21. Ninja/MSVC được nạp qua Scripts/Build.ps1. Targets: MyFarmAssetData, MyFarmEngineCore, MyFarmGameplayAnimation, MyFarmRenderOrder, MyFarmWorld, MyFarmGameplayLogic, MyFarmVisualAssets; executables MyFarmEngine, AssetAudit và test targets. MyFarmRuntimeAssets copy Export/Shaders/Audio/CSV cạnh EXE. Không có SQLite hoặc thư viện audio bên ngoài; cue cổng dùng WinMM có sẵn trên Windows.
 
 Window yêu cầu OpenGL 3.3 Core. Renderer chỉ clear/viewport; Canvas2D vẽ thật bằng quad/shader, mỗi sprite một glDrawArrays. GL_LINEAR, straight-alpha blending, atlas UV và world/screen projection có; chưa sprite batching, mipmap hoặc GPU profiling.
 

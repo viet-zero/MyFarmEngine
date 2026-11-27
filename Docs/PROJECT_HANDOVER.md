@@ -1,6 +1,6 @@
 # MyFarmEngine — Sổ tay chỉnh tay và bàn giao
 
-Mới nhất 2026-11-10: [phân bố/hiệu ứng và tên asset](WORLD_VISUAL_ALGORITHMS.md). WorldDistribution.cpp sinh Poisson có seed; CacheDecor lọc keepout/cache chunk. WorldPortals.cpp/Portals.csv xử lý cổng/cửa chung cho F và chuột, chống đóng lên actor. Save v2 lưu portal và vẫn đọc v1. asset_roles.json nối tên ảnh/region, không dùng tên file như script tự chạy. F9 + V/N đến điểm QA cổng/cửa. Chưa có interior mới.
+Mới nhất 2026-11-20: [phân bố/hiệu ứng và tên asset](WORLD_VISUAL_ALGORITHMS.md). WorldDistribution.cpp sinh Poisson có seed; CacheDecor lọc keepout/cache chunk. WorldPortals.cpp/Portals.csv xử lý cổng/cửa chung cho F và chuột, chống đóng lên actor. Save v2 lưu portal và vẫn đọc v1. asset_roles.json nối tên ảnh/region, không dùng tên file như script tự chạy. Đã thêm cue WAV mở/đóng cổng qua WinMM async; cue chỉ phát sau khi thao tác được chấp nhận. F9 + V/N đến điểm QA cổng/cửa. Chưa có interior mới; audio mới chỉ là hai one-shot cue, chưa có mixer/volume/music/ambience.
 
 Bản chỉnh đường/rào/va chạm mới nhất: [COLLISION_VISUAL_ALIGNMENT.md](COLLISION_VISUAL_ALIGNMENT.md). F9 hiện collider thật; nhà farm hiện đặt chân (2848,2260), các lối vào được giữ thông.
 
@@ -21,7 +21,7 @@ Cập nhật 2026-11-08. Repository duy nhất: D:/my_code/MyFarmEngine. Đây l
 | Map/terrain/art | PARTIAL | Lưới 64, culling, 47 mask bờ nước, 4 palette review, ảnh CozyV1; chưa chốt biome/map art |
 | Save SQL Server | PARTIAL | Save/load thủ công J/L, async ODBC và codec đã tích hợp; chưa autosave/cloud/multiplayer |
 | NPC/animals | PARTIAL demo | AI patrol và pet follow opt-in; chưa lịch trình, quan hệ hoặc chăn nuôi |
-| Lighting/shadows/weather/audio | TODO phần gameplay | Bóng chân đơn giản; chưa hệ ánh sáng, thời tiết, âm thanh hoàn chỉnh |
+| Lighting/shadows/weather/audio | PARTIAL | Bóng chân đơn giản; hai cue cổng WAV qua WinMM; chưa có audio mixer, volume, music/ambience, audio đa nền tảng, ánh sáng/thời tiết |
 | ECS tổng quát/world streaming | TODO/PARTIAL | Có thư mục khung; gameplay đang dùng model/controller cụ thể và culling, chưa streaming world |
 
 Không quy đổi thành phần trăm toàn dự án: roadmap mở rộng chưa có tổng khối lượng cố định.

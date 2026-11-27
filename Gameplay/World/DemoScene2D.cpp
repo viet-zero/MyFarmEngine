@@ -4,6 +4,7 @@
 #include "Gameplay/Systems/CollisionSystem.h"
 #include "Input/Input.h"
 #include "Resources/AssetPath.h"
+#include "Engine/Audio/AudioFeedback.h"
 #include <GLFW/glfw3.h>
 #include <algorithm>
 #include <chrono>
@@ -303,6 +304,7 @@ namespace MyGame
         if(!m_World.SetPortalOpen(portal->id,open,occupants))
         {m_PortalMessage="LOI DANG CO VAT";return true;}
         m_Actor.cooldown=0.35f;
+        MyEngine::PlayPortalSound(open);
         m_PortalMessage=open?"DA MO":"DA DONG";
         return true;
     }
